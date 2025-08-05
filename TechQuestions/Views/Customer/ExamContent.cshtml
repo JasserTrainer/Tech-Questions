@@ -1,0 +1,176 @@
+﻿@using TechQuestions.Entites
+@model Question;
+@{
+    Layout = null;
+    var currentIndex = ViewBag.Index;
+    var num = currentIndex + 1;
+    var te = ViewBag.Text;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Exam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="all,follow">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/examPage/mainstyle.css">
+    <link rel="stylesheet" href="~/examPage/exam.css">
+    <link rel="stylesheet" href="~/examPage/result.css">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #0056b3;
+            font-weight: 700;
+        }
+
+        .linea {
+            width: 80%;
+            margin: 0 auto 20px;
+            border-top: 3px solid #0056b3;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .Answer {
+            margin-bottom: 15px;
+        }
+
+            .Answer input {
+                margin-right: 10px;
+            }
+
+        .button {
+            background-color: #0056b3;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .button:hover {
+                background-color: #004494;
+            }
+
+        .timer {
+            font-size: 1.2rem;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        @@media (max-width: 768px) {
+            .title
+
+        {
+            font-size: 2rem;
+        }
+
+        }</style>
+</head>
+
+<body>
+    <!-- Header -->
+    <h1 class="title">Exam Page</h1>
+    <hr class="linea">
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <form class="sroc" action="IncreaseExamIndex" method="post">
+                            <h1 class="question">
+                                <span class="qid">@num</span> @Model.Body
+                            </h1>
+                            <input type="hidden" name="id" value="@currentIndex">
+
+                            <!-- Answers Section -->
+                            <div class="Answer">
+                                <input type="radio" name="Answer" id="answer4" value="@Model.Answer4">
+                                <label for="answer4">@Model.Answer4</label>
+                            </div>
+
+                            <div class="Answer">
+                                <input type="radio" name="Answer" id="answer1" value="@Model.Answer1">
+                                <label for="answer1">@Model.Answer1</label>
+                            </div>
+
+                            <div class="Answer">
+                                <input type="radio" name="Answer" id="answer2" value="@Model.Answer2">
+                                <label for="answer2">@Model.Answer2</label>
+                            </div>
+
+                            <div class="Answer">
+                                <input type="radio" name="Answer" id="answer3" value="@Model.Answer3">
+                                <label for="answer3">@Model.Answer3</label>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="text-center mt-4">
+                                <button class="button" type="submit">@te</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4 d-flex align-items-center">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3 class="timer">Good Luck 😊😊</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
